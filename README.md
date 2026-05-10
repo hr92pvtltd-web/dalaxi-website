@@ -16,6 +16,22 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Clause Sentinel (`/sentinel`)
+
+A Claude-powered contract red-flag scanner. Upload a SAFE / MSA / NDA / lease PDF, get a severity-ranked report.
+
+Required env var (in `.env.local`):
+
+```
+ANTHROPIC_API_KEY=sk-ant-...
+```
+
+Files:
+- `src/app/sentinel/page.tsx` — landing + upload
+- `src/app/api/sentinel/analyze/route.ts` — PDF → text → Claude
+- `src/lib/sentinel/rules.ts` — cached system prompt + JSON schema
+- `src/lib/sentinel/analyze.ts` — Anthropic SDK call (Opus 4.7, prompt caching, structured outputs)
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
